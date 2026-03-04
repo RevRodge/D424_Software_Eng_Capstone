@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getCountries, getCountryByCode, type Country } from "./api/countries";
+import WorldMap from "./components/WorldMap";
 
 export default function App() {
     const [countries, setCountries] = useState<Country[]>([]);
@@ -7,6 +8,8 @@ export default function App() {
     //country lookup refs
     const [searchCode, setSearchCode] = useState("");
     const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
+    //map refs
+    const [selectedCode, setSelectedCode] = useState<string>("");
 
     useEffect(() => {
         getCountries()
@@ -23,20 +26,37 @@ export default function App() {
             setError(String(err));
         }
     }
+    // country lookup from map click event
+    async function handleMapSelect(code: string) {
+        setSearchCode(code);
+        setSelectedCode(code);
+        try {
+            const result = await getCountryByCode(code);
+            setSelectedCountry(result);
+            setError("");
+        } catch (err) {
+            setSelectedCountry(null);
+            setError(String(err));
+        }
+    }
 
     return (
         <div style={{ padding: 24, fontFamily: "system-ui, sans-serif" }}>
             <h1>D424 Capstone</h1>
             <div style={{ marginBottom: 20 }}>
-                <h2>Country Lookup</h2>
+                <h2>Interactive Map</h2>
+                <WorldMap
+                    selectedCode={selectedCode}
+                    onSelectCode={handleMapSelect}
+                />
 
+                <h2>Country Lookup</h2>
                 <input
                     type="text"
                     placeholder="Enter country code (US)"
                     value={searchCode}
                     onChange={(e) => setSearchCode(e.target.value)}
                 />
-
                 <button onClick={handleLookup} style={{ marginLeft: 10 }}>
                     Lookup
                 </button>
