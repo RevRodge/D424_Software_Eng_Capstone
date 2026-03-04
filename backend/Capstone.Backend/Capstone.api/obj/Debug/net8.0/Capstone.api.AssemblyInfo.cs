@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Capstone.api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+782c2071bab8856f9f0c085ed8e86f718ad8d629")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+54bdf381c17a498733438d9ff15ebd06c077ce99")]
 [assembly: System.Reflection.AssemblyProductAttribute("Capstone.api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Capstone.api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
