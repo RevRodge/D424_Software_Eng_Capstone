@@ -11,6 +11,14 @@ namespace Capstone.api.Data
         }
         // creates countries in db
         public DbSet<Country> Countries { get; set; }
+
+        //enforces only one entry per country code
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Country>()
+                .HasIndex(c => c.Code)
+                .IsUnique();
+        }
     }
     
 }

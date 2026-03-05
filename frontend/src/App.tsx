@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getCountries, getCountryByCode, type Country } from "./api/countries";
 import WorldMap from "./components/WorldMap";
+import { ApiError } from "./api/client";
 
 export default function App() {
     const [countries, setCountries] = useState<Country[]>([]);
@@ -36,7 +37,12 @@ export default function App() {
             setError("");
         } catch (err) {
             setSelectedCountry(null);
-            setError(String(err));
+            if (err instanceof ApiError && err.status === 404) {
+                setError('Ah dang. No data in the database for "${code}" yet.');
+            } else {
+                setError(String(err));
+            }
+            
         }
     }
 
