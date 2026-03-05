@@ -38,7 +38,7 @@ export default function App() {
         } catch (err) {
             setSelectedCountry(null);
             if (err instanceof ApiError && err.status === 404) {
-                setError('Ah dang. No data in the database for "${code}" yet.');
+                setError(`Ah dang, no data in the database for "${code}" yet.`);
             } else {
                 setError(String(err));
             }
