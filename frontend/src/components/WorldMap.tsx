@@ -33,17 +33,28 @@ export default function WorldMap({ selectedCode, onSelectCode }: Props) {
         <div style={{ border: "1px solid #ddd", borderRadius: 8, padding: 8 }}>
             <WorldSvg onClick={handleClick} style={{ width: "100%", height: "auto" }} />
 
-            {/* should highlight the selected country by ID */}
             <style>
-                {selected
-                    ? `
-            svg [id="${selected}"] {
-              stroke: #111;
-              stroke-width: 1.2px;
-              filter: brightness(0.85);
-            }
-          `
-                    : ""}
+                {`
+                /* Baseline map styling and mouse pointer */
+                svg [id] {
+                    cursor: pointer;
+                    transition: filter 120ms ease, opacity 120ms ease, stroke-width 120ms ease;
+                }
+                /* Countries lighten when hovered over by making them less opaque */
+                svg [id]:hover {
+                    filter: brightness(0.92);
+                    opacity: 0.65;
+                }
+                ${selected ? `
+                /* Clicked country turns blue */
+                svg [id="${selected}" i] {
+                    fill: #1976d2;
+                    stroke: #111;
+                    stroke-width: 1.2px;
+                    filter: brightness(0.95) saturate(1.2);
+                }
+                ` : ""}
+                    `}
             </style>
         </div>
     );
