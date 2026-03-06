@@ -8,6 +8,7 @@ import {
     AppBar, Box, Card, CardContent,
     Container, Grid, Toolbar, Typography,
     Button, Chip, Divider, Stack,
+    TextField
 } from "@mui/material";
 
 //helper funcs
@@ -99,20 +100,22 @@ export default function App() {
                     <Grid size={{ xs: 12, md: 7 }}>
                         <Card variant="outlined">
                             <CardContent>
-                                <div style={{ marginBottom: 20 }}>
+                                <Box sx={{ mb: 2 }}>
                                     <h2>Interactive Map</h2>
                                     <WorldMap selectedCode={selectedCode} onSelectCode={handleMapSelect} />
 
-                                    <h2>Country Lookup</h2>
-                                    <input
-                                        type="text"
-                                        placeholder="Enter country code (US)"
-                                        value={searchCode}
-                                        onChange={(e) => setSearchCode(e.target.value)}
-                                    />
-                                    <button onClick={handleLookup} style={{ marginLeft: 10 }}>
-                                        Lookup
-                                    </button>
+                                    <Stack direction="row" spacing={2} sx={{ mt: 1, mb: 2 }}>
+                                        <TextField
+                                            label="Country Code"
+                                            placeholder="US"
+                                            value={searchCode}
+                                            onChange={(e) => setSearchCode(e.target.value)}
+                                            size="small"
+                                        />
+                                        <Button variant="contained" onClick={handleLookup}>
+                                            Lookup
+                                        </Button>
+                                    </Stack>
 
                                     {selectedCountry && (
                                         <div style={{ marginTop: 10 }}>
@@ -138,7 +141,7 @@ export default function App() {
                                             </li>
                                         ))}
                                     </ul>
-                                </div>
+                                </Box>
                             </CardContent>
                         </Card>
                     </Grid>
@@ -219,7 +222,7 @@ export default function App() {
                                                 key={c.id}
                                                 variant={c.code === selectedCode ? "contained" : "outlined"}
                                                 onClick={() => {
-                                                    {/* TODO: modfy to support one-click from list to show details*/ }
+                                                    // TODO: modfy to support one-click from list to show details
                                                     setSearchCode(c.code);
                                                 }}
                                                 sx={{ justifyContent: "space-between" }}
