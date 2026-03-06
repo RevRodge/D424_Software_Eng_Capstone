@@ -50,22 +50,24 @@ export default function App() {
             .catch((e) => setError(String(e)));
     }, []);
 
-    // TODO: add single function for bringing up details on-click instead of by code
-
-    // TODO: combine handleLookup & handleMapSelect into a single function for better error handling and UI sync.
-    // manual country lookup function from input box
+    // triggered by manual country code lookup input
     async function handleLookup() {
-        try {
-            const result = await getCountryByCode(searchCode);
-            setSelectedCountry(result);
-        } catch (err) {
-            setError(String(err));
-        }
+        await loadCountry(searchCode);
     }
-    // country lookup from map click event
+    // triggered when user clicks on the SVG
     async function handleMapSelect(code: string) {
+        await loadCountry(code);
+    }
+
+    // country loading function used by manual lookups, map clicks, and Top Market selection
+    // keeps sync between input box, map, profile panel, and error state
+    async function loadCountry(code: string) { 
+        const cleaned = code.trim().toUpperCase();
+        if (!cleaned) return;
+
         setSearchCode(code);
         setSelectedCode(code);
+
         try {
             const result = await getCountryByCode(code);
             setSelectedCountry(result);
@@ -221,9 +223,8 @@ export default function App() {
                                             <Button
                                                 key={c.id}
                                                 variant={c.code === selectedCode ? "contained" : "outlined"}
-                                                onClick={() => {
-                                                    // TODO: modfy to support one-click from list to show details
-                                                    setSearchCode(c.code);
+                                                onClick={() => {                                                    
+                                                    loadCountry(c.code);
                                                 }}
                                                 sx={{ justifyContent: "space-between" }}
                                             >
