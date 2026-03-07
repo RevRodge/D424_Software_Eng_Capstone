@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
-import { getCountries, getCountryByCode, type Country } from "./api/countries";
+import {
+    getCountries, getCountryByCode, updateCountry,
+    type Country, type UpdateCountryRequest
+} from "./api/countries";
 import WorldMap from "./components/WorldMap";
 import { ApiError } from "./api/client";
 // mui imports for a dashboard-style layout
@@ -8,8 +11,10 @@ import {
     AppBar, Box, Card, CardContent,
     Container, Grid, Toolbar, Typography,
     Button, Chip, Divider, Stack,
-    TextField
+    TextField, MenuItem
 } from "@mui/material";
+
+
 
 //helper funcs
 //maps "risk level" values to pre-existing mui chip colors
@@ -30,6 +35,12 @@ export default function App() {
     const [countries, setCountries] = useState<Country[]>([]);
     const [error, setError] = useState("");
 
+    const [editReadinessScore, setEditReadinessScore] = useState<number>(0);
+    const [editRiskLevel, setEditRiskLevel] = useState("Low");
+    const [editStatus, setEditStatus] = useState("Researching");
+    const [editNotes, setEditNotes] = useState("");
+    const [saveMessage, setSaveMessage] = useState("");
+
     //input val for manual lookup, also set by clicking on map
     const [searchCode, setSearchCode] = useState("");
     //active country in profile panel
@@ -49,6 +60,15 @@ export default function App() {
             .then(setCountries)
             .catch((e) => setError(String(e)));
     }, []);
+
+    useEffect(() => {
+        if (!selectedCountry) return;
+
+        setEditReadinessScore(selectedCountry.readinessScore ?? 0);
+        setEditRiskLevel(selectedCountry.riskLevel ?? "Low");
+        setEditStatus(selectedCountry.status ?? "Researching");
+        setEditNotes(selectedCountry.notes ?? "");
+    }, [selectedCountry]);
 
     // triggered by manual country code lookup input
     async function handleLookup() {
@@ -81,6 +101,30 @@ export default function App() {
                 setError(String(err));
             }
             
+        }
+    }
+
+    async function handleSaveCountry() {
+        if (!selectedCountry) return;
+
+        const payload: UpdateCountryRequest = {
+            readinessScore: editReadinessScore,
+            riskLevel: editRiskLevel,
+            status: editStatus,
+            notes: editNotes,
+        };
+
+        try {
+            const updated = await updateCountry(selectedCountry.code, payload);
+            setSelectedCountry(updated);
+            setCountries((prev) =>
+                prev.map((c) => (c.code === updated.code ? updated : c))
+            );
+            setError("");
+            setSaveMessage(`Saved changes for ${updated.code}.`);
+        } catch (err) {
+            setSaveMessage("");
+            setError(String(err));
         }
     }
 
@@ -163,49 +207,76 @@ export default function App() {
                                             Select a country on the map or search by code to view details.
                                         </Typography>
                                     ) : (
-                                        <Stack spacing={1.25}>
-                                            <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
-                                                <Typography variant="h5">{selectedCountry.name}</Typography>
-                                                <Chip label={selectedCountry.code} variant="outlined" />
+                                            <Stack spacing={1.5}>
+                                                <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
+                                                    <Typography variant="h5">{selectedCountry.name}</Typography>
+                                                    <Chip label={selectedCountry.code} variant="outlined" />
+                                                </Stack>
+
+                                                <Typography variant="body2" color="text.secondary">
+                                                    Region: <strong>{selectedCountry.region}</strong>
+                                                </Typography>
+
+                                                <TextField
+                                                    label="Readiness Score"
+                                                    type="number"
+                                                    value={editReadinessScore}
+                                                    onChange={(e) => setEditReadinessScore(Number(e.target.value))}
+                                                    inputProps={{ min: 0, max: 100 }}
+                                                    size="small"
+                                                />
+
+                                                <TextField
+                                                    select
+                                                    label="Risk Level"
+                                                    value={editRiskLevel}
+                                                    onChange={(e) => setEditRiskLevel(e.target.value)}
+                                                    size="small"
+                                                >
+                                                    <MenuItem value="Low">Low</MenuItem>
+                                                    <MenuItem value="Medium">Medium</MenuItem>
+                                                    <MenuItem value="High">High</MenuItem>
+                                                </TextField>
+
+                                                <TextField
+                                                    select
+                                                    label="Status"
+                                                    value={editStatus}
+                                                    onChange={(e) => setEditStatus(e.target.value)}
+                                                    size="small"
+                                                >
+                                                    <MenuItem value="Researching">Researching</MenuItem>
+                                                    <MenuItem value="Shortlisted">Shortlisted</MenuItem>
+                                                    <MenuItem value="Approved">Approved</MenuItem>
+                                                    <MenuItem value="OnHold">OnHold</MenuItem>
+                                                </TextField>
+
+                                                <Typography variant="body2">
+                                                    Population: <strong>{selectedCountry.population.toLocaleString()}</strong>
+                                                </Typography>
+                                                <Typography variant="body2">
+                                                    GDP: <strong>${selectedCountry.gdp.toLocaleString()}</strong>
+                                                </Typography>
+
+                                                <TextField
+                                                    label="Notes"
+                                                    value={editNotes}
+                                                    onChange={(e) => setEditNotes(e.target.value)}
+                                                    multiline
+                                                    minRows={4}
+                                                    fullWidth
+                                                />
+
+                                                <Button variant="contained" onClick={handleSaveCountry}>
+                                                    Save Changes
+                                                </Button>
+
+                                                {saveMessage && (
+                                                    <Typography variant="body2" color="success.main">
+                                                        {saveMessage}
+                                                    </Typography>
+                                                )}
                                             </Stack>
-
-                                            <Typography variant="body2" color="text.secondary">
-                                                Region: <strong>{selectedCountry.region}</strong>
-                                            </Typography>
-
-                                            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-                                                <Chip
-                                                    label={`Readiness: ${selectedCountry.readinessScore}/100`}
-                                                    color="primary"
-                                                    variant="filled"
-                                                />
-                                                <Chip
-                                                    label={`Risk: ${selectedCountry.riskLevel}`}
-                                                    color={riskColor(selectedCountry.riskLevel)}
-                                                    variant="outlined"
-                                                />
-                                                <Chip
-                                                    label={`Status: ${selectedCountry.status}`}
-                                                    variant={statusVariant(selectedCountry.status)}
-                                                />
-                                            </Stack>
-
-                                            <Divider sx={{ my: 1 }} />
-
-                                            <Typography variant="body2">
-                                                Population: <strong>{selectedCountry.population.toLocaleString()}</strong>
-                                            </Typography>
-                                            <Typography variant="body2">
-                                                GDP: <strong>${selectedCountry.gdp.toLocaleString()}</strong>
-                                            </Typography>
-
-                                            <Divider sx={{ my: 1 }} />
-
-                                            <Typography variant="subtitle2">Notes</Typography>
-                                            <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: "pre-wrap" }}>
-                                                {selectedCountry.notes?.trim() ? selectedCountry.notes : "No notes added yet."}
-                                            </Typography>
-                                        </Stack>
                                     )}
                                 </CardContent>
                             </Card>
