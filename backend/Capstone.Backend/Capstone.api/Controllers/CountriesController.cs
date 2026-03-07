@@ -1,5 +1,7 @@
 ﻿using Capstone.api.Data;
+using Capstone.api.Dtos;
 using Capstone.api.Models;
+using Capstone.api.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,21 +12,18 @@ namespace Capstone.api.Controllers
 
     public class CountriesController : ControllerBase
     {
-        private readonly AppDbContext _db;
+        private readonly CountryService _service;
 
-        public CountriesController(AppDbContext db)
+        public CountriesController(CountryService service)
         {
-            _db = db;
+            _service = service;
         }
 
         // GET: /api/countries
         [HttpGet]
         public async Task<ActionResult<List<Country>>> GetAll()
         {
-            var countries = await _db.Countries
-                .OrderBy(c => c.Name)
-                .ToListAsync();
-
+            var countries = await _service.GetAllAsync();
             return Ok(countries);
         }
 
@@ -32,15 +31,23 @@ namespace Capstone.api.Controllers
         [HttpGet("{code}")]
         public async Task<ActionResult<Country>> GetByCode(string code)
         {
-            code = code.Trim().ToUpperInvariant();
-
-            var country = await _db.Countries
-                .FirstOrDefaultAsync(c => c.Code == code);
+            var country = await _service.GetByCodeAsync(code);
 
             if (country == null)
                 return NotFound();
 
             return Ok(country);
+        }
+        // PUT: /api/countres
+        [HttpPut("{code}")]
+        public async Task<ActionResult<Country>> Update(string code, [FromBody] UpdateCountryRequest request)
+        {
+            var result = await _service.UpdateAsync(code, request);
+
+            if (!result.Success)
+                return BadRequest(result.Error);
+
+            return Ok(result.Country);
         }
     }
 

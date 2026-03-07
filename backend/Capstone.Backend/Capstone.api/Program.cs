@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Capstone.api.Data;
+using Capstone.api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,7 +25,8 @@ builder.Services.AddSwaggerGen();
 //DbContext service
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
-
+//CRUD service for countries
+builder.Services.AddScoped<CountryService>();
 var app = builder.Build();
 
 app.UseCors("AllowFrontend");
