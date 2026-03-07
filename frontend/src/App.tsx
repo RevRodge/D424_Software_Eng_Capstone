@@ -10,26 +10,9 @@ import PublicIcon from "@mui/icons-material/Public";
 import {
     AppBar, Box, Card, CardContent,
     Container, Grid, Toolbar, Typography,
-    Button, Chip, Divider, Stack,
+    Button, Chip, Stack,
     TextField, MenuItem
 } from "@mui/material";
-
-
-
-//helper funcs
-//maps "risk level" values to pre-existing mui chip colors
-function riskColor(risk: string): "success" | "warning" | "error" | "default" {
-    const r = (risk ?? "").toLowerCase();
-    if (r === "low") return "success";
-    if (r === "medium") return "warning";
-    if (r === "high") return "error";
-    return "default";
-}
-// fills or outlines mui chip if the status for the selected country was either approved or shortlisted
-function statusVariant(status: string): "filled" | "outlined" {
-    const s = (status ?? "").toLowerCase();
-    return s === "approved" || s === "shortlisted" ? "filled" : "outlined";
-}
 
 export default function App() {
     const [countries, setCountries] = useState<Country[]>([]);
@@ -41,14 +24,10 @@ export default function App() {
     const [editNotes, setEditNotes] = useState("");
     const [saveMessage, setSaveMessage] = useState("");
 
-    //input val for manual lookup, also set by clicking on map
-    const [searchCode, setSearchCode] = useState("");
-    //active country in profile panel
-    const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
-    //highlight selected country on map
-    const [selectedCode, setSelectedCode] = useState<string>("");
+    const [searchCode, setSearchCode] = useState(""); //input val for manual lookup, also set by clicking on map
+    const [selectedCountry, setSelectedCountry] = useState<Country | null>(null); //active country in profile panel
+    const [selectedCode, setSelectedCode] = useState<string>(""); //highlight selected country on map
 
-    // TODO: potentially swap below to useMemo
     //quick nav list of top countries sorted by readiness score, derived from db data 
     const topMarkets = [...countries]
         .sort((a, b) => (b.readinessScore ?? 0) - (a.readinessScore ?? 0))
@@ -60,15 +39,6 @@ export default function App() {
             .then(setCountries)
             .catch((e) => setError(String(e)));
     }, []);
-
-    useEffect(() => {
-        if (!selectedCountry) return;
-
-        setEditReadinessScore(selectedCountry.readinessScore ?? 0);
-        setEditRiskLevel(selectedCountry.riskLevel ?? "Low");
-        setEditStatus(selectedCountry.status ?? "Researching");
-        setEditNotes(selectedCountry.notes ?? "");
-    }, [selectedCountry]);
 
     // triggered by manual country code lookup input
     async function handleLookup() {
@@ -90,10 +60,10 @@ export default function App() {
 
         try {
             const result = await getCountryByCode(code);
-            setSelectedCountry(result);
+            applySelectedCountry(result);
             setError("");
         } catch (err) {
-            setSelectedCountry(null);
+            applySelectedCountry(null);
             // a 404 here means the country code was valid, but that it doesn't have data in the db
             if (err instanceof ApiError && err.status === 404) {
                 setError(`Ah dang, no data in the database for "${code}" yet.`);
@@ -102,6 +72,18 @@ export default function App() {
             }
             
         }
+    }
+
+    //helper to apply country state on load
+    function applySelectedCountry(country: Country | null) {
+        setSelectedCountry(country);
+
+        if (!country) return;
+
+        setEditReadinessScore(country.readinessScore ?? 0);
+        setEditRiskLevel(country.riskLevel ?? "Low");
+        setEditStatus(country.status ?? "Researching");
+        setEditNotes(country.notes ?? "");
     }
 
     async function handleSaveCountry() {
@@ -116,7 +98,7 @@ export default function App() {
 
         try {
             const updated = await updateCountry(selectedCountry.code, payload);
-            setSelectedCountry(updated);
+            applySelectedCountry(updated);
             setCountries((prev) =>
                 prev.map((c) => (c.code === updated.code ? updated : c))
             );
@@ -222,7 +204,9 @@ export default function App() {
                                                     type="number"
                                                     value={editReadinessScore}
                                                     onChange={(e) => setEditReadinessScore(Number(e.target.value))}
-                                                    inputProps={{ min: 0, max: 100 }}
+                                                    slotProps={{
+                                                        htmlInput: { min: 0, max: 100 }
+                                                    }}
                                                     size="small"
                                                 />
 
