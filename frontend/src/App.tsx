@@ -155,6 +155,12 @@ export default function App() {
                                     <WorldMap selectedCode={selectedCode} onSelectCode={handleMapSelect} />
 
                                     <Stack direction="row" spacing={2} sx={{ mt: 1, mb: 2 }}>
+                                        <Button
+                                            variant="outlined"
+                                            onClick={() => window.open("/create", "_blank")}
+                                        >
+                                            Create Country
+                                        </Button>
                                         <TextField
                                             label="Country Code"
                                             placeholder="US"
