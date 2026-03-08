@@ -49,6 +49,17 @@ namespace Capstone.api.Controllers
 
             return Ok(result.Country);
         }
+        // DELETE: 
+        [HttpDelete("{code}")]
+        public async Task<IActionResult> Delete(string code)
+        {
+            var result = await _service.DeleteAsync(code);
+
+            if (!result.Success)
+                return NotFound(result.Error);
+
+            return NoContent();
+        }
     }
 
 

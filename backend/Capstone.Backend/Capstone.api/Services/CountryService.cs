@@ -28,7 +28,7 @@ namespace Capstone.api.Services
             return await _db.Countries
                 .FirstOrDefaultAsync(c => c.Code == cleaned);
         }
-
+        // handles updates to country profiles, including validating input 
         public async Task<(bool Success, string? Error, Country? Country)> UpdateAsync(string code, UpdateCountryRequest request)
         {
             var cleaned = code.Trim().ToUpperInvariant();
@@ -62,6 +62,23 @@ namespace Capstone.api.Services
             await _db.SaveChangesAsync();
 
             return (true, null, country);
+        }
+
+        // handles country deletes from db
+        public async Task<(bool Success, string? Error)> DeleteAsync(string code)
+        {
+            var cleaned = code.Trim().ToUpperInvariant();
+
+            var country = await _db.Countries
+                .FirstOrDefaultAsync(c => c.Code == cleaned);
+
+            if (country == null)
+                return (false, "Country not found.");
+
+            _db.Countries.Remove(country);
+            await _db.SaveChangesAsync();
+
+            return (true, null);
         }
     }
 }
