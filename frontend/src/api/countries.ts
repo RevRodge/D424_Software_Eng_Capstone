@@ -21,17 +21,18 @@ export type UpdateCountryRequest = {
     notes: string;
 };
 
-// fetches all stored countries from api
+// GET request for all stored countries from api
 export function getCountries() {
     return apiGet<Country[]>("/api/Countries");
 }
 
-// fetches single country by ISO code 
+// GET request for a single country by ISO code 
 export function getCountryByCode(code: string) {
     const cleaned = code.trim().toUpperCase();
     return apiGet<Country>(`/api/Countries/${cleaned}`);
 }
-// PUT for Country updating
+
+// PUT request Country updating
 export async function updateCountry(code: string, payload: UpdateCountryRequest) {
     const cleaned = code.trim().toUpperCase();
 
@@ -50,4 +51,18 @@ export async function updateCountry(code: string, payload: UpdateCountryRequest)
     }
 
     return res.json() as Promise<Country>;
+}
+
+// DELETE request to remove a Country
+export async function deleteCountry(code: string) {
+    const cleaned = code.trim().toUpperCase();
+
+    const res = await fetch(`https://localhost:7154/api/Countries/${cleaned}`, {
+        method: "DELETE",
+    });
+
+    if (!res.ok) {
+        const text = await res.text().catch(() => "");
+        throw new Error(`${res.status} ${res.statusText}${text ? `\n${text}` : ""}`);
+    }
 }

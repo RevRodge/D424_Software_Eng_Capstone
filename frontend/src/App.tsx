@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import {
-    getCountries, getCountryByCode, updateCountry,
+    getCountries, getCountryByCode, updateCountry, deleteCountry,
     type Country, type UpdateCountryRequest
 } from "./api/countries";
 import WorldMap from "./components/WorldMap";
@@ -73,19 +73,8 @@ export default function App() {
             
         }
     }
-
-    //helper to apply country state on load
-    function applySelectedCountry(country: Country | null) {
-        setSelectedCountry(country);
-
-        if (!country) return;
-
-        setEditReadinessScore(country.readinessScore ?? 0);
-        setEditRiskLevel(country.riskLevel ?? "Low");
-        setEditStatus(country.status ?? "Researching");
-        setEditNotes(country.notes ?? "");
-    }
-
+   
+    // Update request
     async function handleSaveCountry() {
         if (!selectedCountry) return;
 
@@ -110,6 +99,39 @@ export default function App() {
         }
     }
 
+    //helper to apply country state on load
+    function applySelectedCountry(country: Country | null) {
+        setSelectedCountry(country);
+
+        if (!country) return;
+
+        setEditReadinessScore(country.readinessScore ?? 0);
+        setEditRiskLevel(country.riskLevel ?? "Low");
+        setEditStatus(country.status ?? "Researching");
+        setEditNotes(country.notes ?? "");
+    }
+
+    // delete request
+    async function handleDeleteCountry() {
+        if (!selectedCountry) return;
+
+        const code = selectedCountry.code;
+
+        try {
+            await deleteCountry(code);
+
+            setCountries((prev) => prev.filter((c) => c.code !== code));
+            setSearchCode("");
+            setSelectedCode("");
+            applySelectedCountry(null);
+            setSaveMessage(`Deleted ${code}.`);
+            setError("");
+        } catch (err) {
+            setSaveMessage("");
+            setError(String(err));
+        }
+    }
+//-----------------------------------------------------User Interface--------------------------------------------
     return (
         <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
             <AppBar position="sticky" elevation={0}>
@@ -253,6 +275,10 @@ export default function App() {
 
                                                 <Button variant="contained" onClick={handleSaveCountry}>
                                                     Save Changes
+                                                </Button>
+
+                                                <Button color="error" variant="outlined" onClick={handleDeleteCountry}>
+                                                    Delete Country
                                                 </Button>
 
                                                 {saveMessage && (
