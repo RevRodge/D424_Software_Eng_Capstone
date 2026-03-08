@@ -19,7 +19,7 @@ namespace Capstone.api.Controllers
             _service = service;
         }
 
-        // GET: /api/countries
+        // Returns full list of countries stored in db
         [HttpGet]
         public async Task<ActionResult<List<Country>>> GetAll()
         {
@@ -27,7 +27,7 @@ namespace Capstone.api.Controllers
             return Ok(countries);
         }
 
-        // GET: /api/countries/US
+        // Returns single country record based on its ISO country code
         [HttpGet("{code}")]
         public async Task<ActionResult<Country>> GetByCode(string code)
         {
@@ -38,7 +38,7 @@ namespace Capstone.api.Controllers
 
             return Ok(country);
         }
-        // PUT: /api/countres
+        // updates the readiness score, risk level, status, and notes for an existing country
         [HttpPut("{code}")]
         public async Task<ActionResult<Country>> Update(string code, [FromBody] UpdateCountryRequest request)
         {
@@ -49,7 +49,7 @@ namespace Capstone.api.Controllers
 
             return Ok(result.Country);
         }
-        // DELETE: 
+        // Deletes a country record from the db if it exists 
         [HttpDelete("{code}")]
         public async Task<IActionResult> Delete(string code)
         {
@@ -59,6 +59,21 @@ namespace Capstone.api.Controllers
                 return NotFound(result.Error);
 
             return NoContent();
+        }
+        // creates a new country record in db after validating input
+        [HttpPost]
+        public async Task<ActionResult<Country>> Create([FromBody] CreateCountryRequest request)
+        {
+            var result = await _service.CreateAsync(request);
+
+            if (!result.Success)
+                return BadRequest(result.Error);
+
+            return CreatedAtAction(
+                nameof(GetByCode),
+                new { code = result.Country!.Code },
+                result.Country
+            );
         }
     }
 
