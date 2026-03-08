@@ -28,18 +28,32 @@ export default function App() {
     const [selectedCountry, setSelectedCountry] = useState<Country | null>(null); //active country in profile panel
     const [selectedCode, setSelectedCode] = useState<string>(""); //highlight selected country on map
 
+    const [regionFilter, setRegionFilter] = useState<string>("All"); //
+    const [sortBy, setSortBy] = useState<string>("readiness");
+
     //quick nav list of top countries sorted by readiness score, derived from db data 
     const topMarkets = [...countries]
         .sort((a, b) => (b.readinessScore ?? 0) - (a.readinessScore ?? 0))
         .slice(0, 8);
 
-    //on pgae load, fetches seeded data from backend
-    useEffect(() => {
-        getCountries()
-            .then(setCountries)
-            .catch((e) => setError(String(e)));
-    }, []);
-
+    const filteredCountries = countries.filter((c) => {
+        if (regionFilter === "All") return true;
+        return c.region === regionFilter;
+    });
+    //sorts countries in list based on selecting one of several params
+    const sortedCountries = [...filteredCountries].sort((a, b) => {
+        switch (sortBy) {
+            case "gdp":
+                return b.gdp - a.gdp;
+            case "population":
+                return b.population - a.population;
+            case "name":
+                return a.name.localeCompare(b.name);
+            default:
+                return (b.readinessScore ?? 0) - (a.readinessScore ?? 0);
+        }
+    });
+    
     // triggered by manual country code lookup input
     async function handleLookup() {
         await loadCountry(searchCode);
@@ -131,7 +145,16 @@ export default function App() {
             setError(String(err));
         }
     }
+
+
 //-----------------------------------------------------User Interface--------------------------------------------
+    //on page load, fetches seeded data from backend
+    useEffect(() => {
+        getCountries()
+            .then(setCountries)
+            .catch((e) => setError(String(e)));
+    }, []);
+
     return (
         <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
             <AppBar position="sticky" elevation={0}>
@@ -185,13 +208,44 @@ export default function App() {
                                         </div>
                                     )}
 
+                                    <Stack direction="row" spacing={2} sx={{ mb: 2 }}>
+
+                                        <TextField
+                                            select
+                                            label="Region"
+                                            size="small"
+                                            value={regionFilter}
+                                            onChange={(e) => setRegionFilter(e.target.value)}
+                                        >
+                                            <MenuItem value="All">All</MenuItem>
+                                            <MenuItem value="North America">North America</MenuItem>
+                                            <MenuItem value="Europe">Europe</MenuItem>
+                                            <MenuItem value="Asia">Asia</MenuItem>
+                                            <MenuItem value="South America">South America</MenuItem>
+                                        </TextField>
+
+                                        <TextField
+                                            select
+                                            label="Sort By"
+                                            size="small"
+                                            value={sortBy}
+                                            onChange={(e) => setSortBy(e.target.value)}
+                                        >
+                                            <MenuItem value="readiness">Readiness</MenuItem>
+                                            <MenuItem value="gdp">GDP</MenuItem>
+                                            <MenuItem value="population">Population</MenuItem>
+                                            <MenuItem value="name">Name</MenuItem>
+                                        </TextField>
+
+                                    </Stack>
+
                                     {error && (
                                         <pre style={{ color: "crimson", whiteSpace: "pre-wrap" }}>{error}</pre>
                                     )}
 
                                     <h2>Countries</h2>
                                     <ul>
-                                        {countries.map((c) => (
+                                        {sortedCountries.map((c) => (
                                             <li key={c.id}>
                                                 {c.name} ({c.code}) — {c.region}
                                             </li>
