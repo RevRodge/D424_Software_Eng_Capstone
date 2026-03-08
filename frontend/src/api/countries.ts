@@ -21,6 +21,18 @@ export type UpdateCountryRequest = {
     notes: string;
 };
 
+export type CreateCountryRequest = {
+    code: string;
+    name: string;
+    region: string;
+    population: number;
+    gdp: number;
+    readinessScore: number;
+    riskLevel: string;
+    status: string;
+    notes: string;
+};
+
 // GET request for all stored countries from api
 export function getCountries() {
     return apiGet<Country[]>("/api/Countries");
@@ -65,4 +77,21 @@ export async function deleteCountry(code: string) {
         const text = await res.text().catch(() => "");
         throw new Error(`${res.status} ${res.statusText}${text ? `\n${text}` : ""}`);
     }
+}
+// CREATE/POST Adds a country record to the db
+export async function createCountry(payload: CreateCountryRequest) {
+    const res = await fetch("https://localhost:7154/api/Countries", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) {
+        const text = await res.text().catch(() => "");
+        throw new Error(`${res.status} ${res.statusText}${text ? `\n${text}` : ""}`);
+    }
+
+    return res.json() as Promise<Country>;
 }
