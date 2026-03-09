@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Capstone.api.Data;
 using Capstone.api.Services;
+using Capstone.api.Reports;
+using Capstone.api.Reports.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,6 +29,10 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 //CRUD service for countries
 builder.Services.AddScoped<CountryService>();
+//report generation services
+builder.Services.AddScoped<IReportGenerator<ReportResult<MarketReadinessReportRow>>, MarketReadinessReportGenerator>();
+builder.Services.AddScoped<IReportGenerator<ReportResult<HighRiskMarketsReportRow>>, HighRiskMarketsReportGenerator>();
+
 var app = builder.Build();
 
 app.UseCors("AllowFrontend");
