@@ -184,6 +184,14 @@ export default function App() {
                                         >
                                             Create Country
                                         </Button>
+
+                                        <Button
+                                            variant="outlined"
+                                            onClick={() => window.open("/reports", "_blank")}
+                                        >
+                                            View Reports
+                                        </Button>
+
                                         <TextField
                                             label="Country Code"
                                             placeholder="US"
