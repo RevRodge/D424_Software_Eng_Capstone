@@ -12,7 +12,7 @@ import {
     type HighRiskMarketsReportRow,
     type MarketReadinessReportRow,
     type ReportResult,
-} from "../api/reports";
+} from "../api/reports"
 
 type ReportMode = "market-readiness" | "high-risk";
 
