@@ -2,6 +2,7 @@
 using Capstone.api.Dtos;
 using Capstone.api.Models;
 using Capstone.api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -39,6 +40,8 @@ namespace Capstone.api.Controllers
             return Ok(country);
         }
         // updates the readiness score, risk level, status, and notes for an existing country
+        //Requires authentication
+        [Authorize]
         [HttpPut("{code}")]
         public async Task<ActionResult<Country>> Update(string code, [FromBody] UpdateCountryRequest request)
         {
@@ -49,7 +52,9 @@ namespace Capstone.api.Controllers
 
             return Ok(result.Country);
         }
-        // Deletes a country record from the db if it exists 
+        // Deletes a country record from the db if it exists
+        //Requires authentication
+        [Authorize]
         [HttpDelete("{code}")]
         public async Task<IActionResult> Delete(string code)
         {
@@ -61,6 +66,8 @@ namespace Capstone.api.Controllers
             return NoContent();
         }
         // creates a new country record in db after validating input
+        //Requires authentication
+        [Authorize]
         [HttpPost]
         public async Task<ActionResult<Country>> Create([FromBody] CreateCountryRequest request)
         {
