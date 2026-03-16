@@ -13,6 +13,7 @@ import {
     Button, Chip, Stack,
     TextField, MenuItem
 } from "@mui/material";
+import { clearToken, isLoggedIn } from "./auth/token";
 
 export default function App() {
     const [countries, setCountries] = useState<Country[]>([]);
@@ -145,6 +146,11 @@ export default function App() {
             setError(String(err));
         }
     }
+    function handleLogout() {
+        clearToken();
+        window.location.href = "/";
+    }
+
 
 
 //-----------------------------------------------------User Interface--------------------------------------------
@@ -163,7 +169,30 @@ export default function App() {
                     <Typography variant="h6" sx={{ flexGrow: 1 }}>
                         Global Market Expansion Dashboard
                     </Typography>
-                    <Typography variant="body2">D424 Capstone</Typography>
+
+                    <Stack direction="row" spacing={1} alignItems="center">
+                        {!isLoggedIn() ? (
+                            <Button
+                                color="inherit"
+                                variant="outlined"
+                                onClick={() => window.open("/login", "_blank")}
+                                sx={{ borderColor: "rgba(255,255,255,0.5)", color: "white" }}
+                            >
+                                Log In
+                            </Button>
+                        ) : (
+                            <Button
+                                color="inherit"
+                                variant="outlined"
+                                onClick={handleLogout}
+                                sx={{ borderColor: "rgba(255,255,255,0.5)", color: "white" }}
+                            >
+                                Log Out
+                            </Button>
+                        )}
+
+                        <Typography variant="body2">D424 Capstone</Typography>
+                    </Stack>
                 </Toolbar>
             </AppBar>
 
