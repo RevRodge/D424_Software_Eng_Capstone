@@ -1,4 +1,6 @@
 ﻿import { apiGet } from "./client";
+import { getToken } from "../auth/token";
+
 
 export type Country = {
     id: number;
@@ -37,12 +39,14 @@ export type UpdateCountryRequest = {
 // PUT request Country updating
 export async function updateCountry(code: string, payload: UpdateCountryRequest) {
     const cleaned = code.trim().toUpperCase();
+    const token = getToken();
 
     // hardcoded to port backend is configured for.
     const res = await fetch(`https://localhost:7154/api/Countries/${cleaned}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify(payload),
     });
@@ -59,9 +63,13 @@ export async function updateCountry(code: string, payload: UpdateCountryRequest)
 // DELETE request to remove a Country
 export async function deleteCountry(code: string) {
     const cleaned = code.trim().toUpperCase();
+    const token = getToken();
 
     const res = await fetch(`https://localhost:7154/api/Countries/${cleaned}`, {
         method: "DELETE",
+        headers: {
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
     });
 
     if (!res.ok) {
@@ -84,10 +92,13 @@ export type CreateCountryRequest = {
 
 // CREATE/POST Adds a country record to the db
 export async function createCountry(payload: CreateCountryRequest) {
+    const token = getToken();
+
     const res = await fetch("https://localhost:7154/api/Countries", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify(payload),
     });
