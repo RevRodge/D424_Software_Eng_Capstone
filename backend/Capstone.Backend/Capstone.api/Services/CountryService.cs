@@ -6,7 +6,7 @@ using System.Diagnostics.Metrics;
 
 namespace Capstone.api.Services
 {
-    // CountryService encapsulates all business logic and db operations related to Country entities.
+    // ENCAPSULATION: CountryService cetralizes all business logic and db operations related to Country entities.
     // Controllers interact with this service instead of directly accessing the database.
     // keeps all my validation rules and data manipulation centralized and easier to maintain
     public class CountryService
@@ -33,7 +33,7 @@ namespace Capstone.api.Services
             return await _db.Countries
                 .FirstOrDefaultAsync(c => c.Code == cleaned);
         }
-        // handles updates to country profiles, including validating input 
+        // VALIDATION: enforces rules on input before persisting changes to a Country record 
         public async Task<(bool Success, string? Error, Country? Country)> UpdateAsync(string code, UpdateCountryRequest request)
         {
             var cleaned = code.Trim().ToUpperInvariant();
@@ -86,9 +86,8 @@ namespace Capstone.api.Services
 
             return (true, null);
         }
-        //creates new country in db after validating the incoming request,
-        // enforces business rules like unique country code and valid score ranges
-        // before allowing in to the database
+
+        //VALIDATION: creates new Country record after enforcing pulls on input fields
         public async Task<(bool Success, string? Error, Country? Country)> CreateAsync(CreateCountryRequest request)
         {
             var code = request.Code.Trim().ToUpperInvariant();

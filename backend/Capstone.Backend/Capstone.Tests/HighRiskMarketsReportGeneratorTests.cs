@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Capstone.Tests;
 
-// unit tests for backend report generation logic
+// UNIT TESTS: tests for backend report generation logic
 public class HighRiskMarketsReportGeneratorTests
 {
     [Fact]

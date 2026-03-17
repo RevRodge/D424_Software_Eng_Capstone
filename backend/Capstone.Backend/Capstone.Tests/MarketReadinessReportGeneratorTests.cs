@@ -3,7 +3,7 @@ using Capstone.api.Reports;
 using Xunit;
 
 namespace Capstone.Tests;
-// unit test for backend report generation logic
+// UNIT TESTS: test for backend report generation logic
 public class MarketReadinessReportGeneratorTests
 {
     [Fact]

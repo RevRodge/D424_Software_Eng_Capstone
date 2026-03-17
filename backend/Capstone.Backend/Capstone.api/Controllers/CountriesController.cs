@@ -40,7 +40,7 @@ namespace Capstone.api.Controllers
             return Ok(country);
         }
         // updates the readiness score, risk level, status, and notes for an existing country
-        //Requires authentication
+        //SECURITY:Requires authentication
         [Authorize]
         [HttpPut("{code}")]
         public async Task<ActionResult<Country>> Update(string code, [FromBody] UpdateCountryRequest request)
@@ -53,7 +53,7 @@ namespace Capstone.api.Controllers
             return Ok(result.Country);
         }
         // Deletes a country record from the db if it exists
-        //Requires authentication
+        //SECURITY:Requires authentication
         [Authorize]
         [HttpDelete("{code}")]
         public async Task<IActionResult> Delete(string code)
@@ -66,7 +66,7 @@ namespace Capstone.api.Controllers
             return NoContent();
         }
         // creates a new country record in db after validating input
-        //Requires authentication
+        //SECURITY:Requires authentication
         [Authorize]
         [HttpPost]
         public async Task<ActionResult<Country>> Create([FromBody] CreateCountryRequest request)

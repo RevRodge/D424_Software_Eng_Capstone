@@ -18,14 +18,14 @@ namespace Capstone.api.Controllers
             _marketReadinessReportGenerator = marketReadinessReportGenerator;
             _highRiskMarketsReportGenerator = highRiskMarketsReportGenerator;
         }
-        //generates report sorted from highest Market readiness to lowest
+        //REPORTS: Generates report sorted from highest Market readiness to lowest
         [HttpGet("market-readiness")]
         public async Task<ActionResult<ReportResult<MarketReadinessReportRow>>> GetMarketReadinessReport()
         {
             var report = await _marketReadinessReportGenerator.GenerateAsync();
             return Ok(report);
         }
-        //generates report using all countries where risk level is "High", sorted by alpha
+        //REPORTS: generates report using all countries where risk level is "High", sorted by alpha
         [HttpGet("high-risk")]
         public async Task<ActionResult<ReportResult<HighRiskMarketsReportRow>>> GetHighRiskMarketsReport()
         {

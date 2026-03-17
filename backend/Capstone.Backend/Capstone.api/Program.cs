@@ -40,7 +40,7 @@ builder.Services.AddScoped<JwtService>();
 builder.Services.AddScoped<IReportGenerator<ReportResult<MarketReadinessReportRow>>, MarketReadinessReportGenerator>();
 builder.Services.AddScoped<IReportGenerator<ReportResult<HighRiskMarketsReportRow>>, HighRiskMarketsReportGenerator>();
 
-// configures JWT authentication
+// SECURITY: configures JWT authentication for API operations modifying data
 var jwtKey = builder.Configuration["Jwt:Key"]
     ?? throw new InvalidOperationException("JWT key is not configured.");
 
@@ -79,7 +79,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-//enables auth middleware in request pipeline
+//enables authetication and authorization middleware in request pipeline
 app.UseAuthentication();
 app.UseAuthorization();
 

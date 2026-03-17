@@ -1,7 +1,7 @@
 ﻿namespace Capstone.api.Reports
 {
-    // Common interface for report generation.Multiple implementations use the same contract,
-    // which demonstrates polymorphism in the report generation layer
+    //POLYMORPHISM: Different report gens use the same interface
+    // allowing multiple different reports to be produced
     public interface IReportGenerator<T>
     {
         Task<T> GenerateAsync();

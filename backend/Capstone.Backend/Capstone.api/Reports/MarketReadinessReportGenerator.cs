@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Capstone.api.Reports
 {
-    // Encapsulates the business logic required to generate the Market Readiness Report
+    //POLYMORPHISM: generates a specific report using the shared IReportGenerator
     public class MarketReadinessReportGenerator : IReportGenerator<ReportResult<MarketReadinessReportRow>>
     {
         private readonly AppDbContext _db;

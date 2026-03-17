@@ -1,7 +1,7 @@
 ﻿namespace Capstone.api.Reports.Models
 {
-    // Base report row model shared by multiple report types. Specific report row models inherit
-    // these common properties, demonstrating inheritance
+    // INHERITANCE: Base report row model shared by multiple report types.
+    // Specific report row models then share these common properties
     public abstract class BaseReportRow
     {
         public string Code { get; set; } = string.Empty;
