@@ -44,7 +44,7 @@ builder.Services.AddScoped<IReportGenerator<ReportResult<HighRiskMarketsReportRo
 var jwtKey = builder.Configuration["Jwt:Key"]
     ?? throw new InvalidOperationException("JWT key is not configured.");
 
-Console.WriteLine($"JWT key loaded: {!string.IsNullOrWhiteSpace(jwtKey)}");
+//Console.WriteLine($"JWT key loaded: {!string.IsNullOrWhiteSpace(jwtKey)}");
 
 var key = Encoding.UTF8.GetBytes(jwtKey);
 
