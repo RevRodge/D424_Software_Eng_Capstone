@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="Capstone.api/Capstone.api.csproj" />
+  <Project Path="Capstone.Tests/Capstone.Tests.csproj" />
 </Solution>
