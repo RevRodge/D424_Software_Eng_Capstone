@@ -133,10 +133,6 @@ After login:
 
 ## Testing
 ### Unit Tests
-Covers: 
-- CountryService
-- High Risk Market Report Generation
-- Market Readiness Report Generation
 
 Run in terminal from the solution root:
 `dotnet test`
