@@ -1,29 +1,148 @@
-<strong>**DO NOT DISTRIBUTE OR PUBLICLY POST SOLUTIONS TO THESE LABS. MAKE ALL FORKS OF THIS REPOSITORY WITH SOLUTION CODE PRIVATE. PLEASE REFER TO THE STUDENT CODE OF CONDUCT AND ETHICAL EXPECTATIONS FOR COLLEGE OF INFORMATION TECHNOLOGY STUDENTS FOR SPECIFICS. **</strong>
+# Global Market Expansion Dashboard
 
-# WESTERN GOVERNORS UNIVERSITY 
-## D424 – SOFTWARE ENGINEERING CAPSTONE
-Welcome to Software Engineering Capstone! This is an opportunity for students to develop full stack software engineering documentation and applications. They will execute documentation, unit testing, revision of software applications, and deploy software applications with scripts and containers on a cloud platform.
+## Overview
 
-FOR SPECIFIC TASK INSTRUCTIONS AND REQUIREMENTS FOR THIS ASSESSMENT, PLEASE REFER TO THE COURSE PAGE.
-BASIC INSTRUCTIONS
-For this assessment, you will deploy your developed full stack software product to a web service of your choice.
+Project is a full-stack web application designed to support market expansion analysis.  
+It allows users to explore countries, evaluate market readiness, identify high-risk markets, and manage country records through a secured API.
 
+The application includes:
+- Interactive world map for country selection
+- Country data lookup and management
+- Report generation for market readiness and high-risk regions
+- JWT-based authentication for protected operations
+- Unit-tested backend business logic
 
-## SUPPLEMENTAL RESOURCES  
-1.	How to clone a project to IntelliJ using Git?
+Link to Setup [Getting Started](##getting-started)
 
-> Ensure that you have Git installed on your system and that IntelliJ is installed using [Toolbox](https://www.jetbrains.com/toolbox-app/). Make sure that you are using version 2022.3.2. Once this has been confirmed, click the clone button and use the 'IntelliJ IDEA (HTTPS)' button. This will open IntelliJ with a prompt to clone the proejct. Save it in a safe location for the directory and press clone. IntelliJ will prompt you for your credentials. Enter in your WGU Credentials and the project will be cloned onto your local machine.  
+---
 
-2. How to create a branch and start Development?
+## Features
 
-- GitLab method
-> Press the '+' button located near your branch name. In the dropdown list, press the 'New branch' button. This will allow you to create a name for your branch. Once the branch has been named, you can select 'Create Branch' to push the branch to your repository.
+### Interactive Dashboard
+- Clickable world map to select countries
+- Manual country code lookup
+- Displays region, population, GDP, and market indicators
 
-- IntelliJ method
-> In IntelliJ, Go to the 'Git' button on the top toolbar. Select the new branch option and create a name for the branch. Make sure checkout branch is selected and press create. You can now add a commit message and push the new branch to the local repo.
+### Country Management
+- Create, update, and delete country records
+- Protected by JWT authentication
+- Validation rules enforced in backend service layer
 
-## SUPPORT
-If you need additional support, please navigate to the course page and reach out to your course instructor.
+### Reports
+- Market Readiness Report
+- High Risk Markets Report
+- Each report includes:
+  - Title
+  - Timestamp
+  - Structured dataset
 
-## FUTURE USE
-Take this opportunity to create or add to a simple resume portfolio to highlight and showcase your work for future use in career search, experience, and education!
+### Security
+- JWT authentication implemented in backend
+- Protected endpoints:
+  - Create
+  - Update
+  - Delete
+- Frontend login flow with token storage
+
+### Unit Testing
+- xUnit test project
+- Tests cover:
+  - CountryService business logic
+  - Report generation
+
+---
+
+## Tech Stack
+
+### Frontend
+- React + TypeScript
+- Vite
+- Material UI (MUI)
+
+### Backend
+- ASP.NET Core Web API
+- Entity Framework Core
+- PostgreSQL
+
+### Infrastructure
+- Docker (PostgreSQL container)
+
+### Testing
+- xUnit
+- EF Core InMemory provider
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+Install the following:
+
+- Node.js (v18+ recommended)
+- .NET 8 SDK
+- Docker Desktop
+
+---
+
+## Setup Instructions
+
+### 1. Start Database
+
+From the project root:
+
+bash
+`docker compose up -d`
+
+Verify container is running
+`docker ps`
+
+### 2. Run Backend API
+backend/Capstone.Backend.sln
+
+Run using the https profile
+
+Expected endpoints:
+- https://localhost:7154
+- Swagger: https://localhost:7154/swagger
+
+---
+
+### 3. Run Frontend
+Navigate to the "frontend" folder
+```
+cd frontend
+npm install
+npm run dev
+```
+Frontend UI will be start at:
+http://localhost:5173
+
+### 4. Authentication
+Navigate to login via the UI appbar or from:
+http://localhost:5173/login
+
+Use the preconfigured credentials (defined in AuthController):
+```
+username: admin
+password: password
+```
+After login:
+- Token is stored in browser
+- Create/Update/Delete actions become available
+
+## Testing
+### Unit Tests
+Covers: 
+- CountryService
+- High Risk Market Report Generation
+- Market Readiness Report Generation
+
+Run in terminal from the solution root:
+`dotnet test`
+
+### API Tests
+The Swagger UI is available at
+https://localhost:7154/swagger
+
+From there you can test endpoints directly and authenticate using JWT via "Authorize"
