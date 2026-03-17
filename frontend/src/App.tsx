@@ -32,6 +32,9 @@ export default function App() {
     const [regionFilter, setRegionFilter] = useState<string>("All"); //
     const [sortBy, setSortBy] = useState<string>("readiness");
 
+    const [loading, setLoading] = useState(false);
+
+
     //quick nav list of top countries sorted by readiness score, derived from db data 
     const topMarkets = [...countries]
         .sort((a, b) => (b.readinessScore ?? 0) - (a.readinessScore ?? 0))
@@ -72,6 +75,7 @@ export default function App() {
 
         setSearchCode(code);
         setSelectedCode(code);
+        setLoading(true);
 
         try {
             const result = await getCountryByCode(code);
@@ -85,7 +89,9 @@ export default function App() {
             } else {
                 setError(String(err));
             }
-            
+
+        } finally {
+            setLoading(false);
         }
     }
    
@@ -171,6 +177,11 @@ export default function App() {
                     </Typography>
 
                     <Stack direction="row" spacing={1} alignItems="center">
+                        {isLoggedIn() && (
+                            <Typography variant="body2" sx={{ opacity: 0.85 }}>
+                                Authenticated
+                            </Typography>
+                        )}
                         {!isLoggedIn() ? (
                             <Button
                                 color="inherit"
@@ -200,7 +211,7 @@ export default function App() {
                 <Grid container spacing={2}>
                     {/* Left column */}
                     <Grid size={{ xs: 12, md: 7 }}>
-                        <Card variant="outlined">
+                        <Card elevation={2}>
                             <CardContent>
                                 <Box sx={{ mb: 2 }}>
                                     <h2>Interactive Map</h2>
@@ -231,6 +242,13 @@ export default function App() {
                                         <Button variant="contained" onClick={handleLookup}>
                                             Lookup
                                         </Button>
+
+                                        {loading && (
+                                            <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+                                                Loading...
+                                            </Typography>
+                                        )}
+
                                     </Stack>
 
                                     {selectedCountry && (
@@ -277,7 +295,9 @@ export default function App() {
                                     </Stack>
 
                                     {error && (
-                                        <pre style={{ color: "crimson", whiteSpace: "pre-wrap" }}>{error}</pre>
+                                        <Typography color="error" sx={{ mt: 2, whiteSpace: "pre-wrap" }}>
+                                            {error}
+                                        </Typography>
                                     )}
 
                                     <h2>Countries</h2>
@@ -296,7 +316,7 @@ export default function App() {
                     <Grid size={{ xs: 12, md: 5 }}>
                         <Stack spacing={2}>
                             {/* Country Profile */}
-                            <Card variant="outlined">
+                            <Card elevation={2}>
                                 <CardContent>
                                     <Typography variant="h6">Country Profile</Typography>
                                     <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
@@ -370,11 +390,22 @@ export default function App() {
                                                     fullWidth
                                                 />
 
-                                                <Button variant="contained" onClick={handleSaveCountry}>
+                                                <Button
+                                                    variant="contained"
+                                                    onClick={handleSaveCountry}
+                                                    disabled={!isLoggedIn()}
+                                                    title={!isLoggedIn() ? "Login required" : ""}
+                                                >
                                                     Save Changes
                                                 </Button>
 
-                                                <Button color="error" variant="outlined" onClick={handleDeleteCountry}>
+                                                <Button
+                                                    color="error"
+                                                    variant="outlined"
+                                                    onClick={handleDeleteCountry}
+                                                    disabled={!isLoggedIn()}
+                                                    title={!isLoggedIn() ? "Login required" : ""}
+                                                >
                                                     Delete Country
                                                 </Button>
 
@@ -389,7 +420,7 @@ export default function App() {
                             </Card>
 
                             {/* Top Markets */}
-                            <Card variant="outlined">
+                            <Card elevation={2}>
                                 <CardContent>
                                     <Typography variant="h6">Top Markets</Typography>
                                     <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>

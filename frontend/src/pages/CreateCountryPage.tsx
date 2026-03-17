@@ -9,6 +9,8 @@ import {
     Typography,
 } from "@mui/material";
 import { createCountry, type CreateCountryRequest } from "../api/countries";
+import { isLoggedIn } from "../auth/token";
+
 
 export default function CreateCountryPage() {
     const [form, setForm] = useState<CreateCountryRequest>({
@@ -149,7 +151,12 @@ export default function CreateCountryPage() {
                                 minRows={4}
                             />
 
-                            <Button variant="contained" onClick={handleSubmit}>
+                            <Button
+                                variant="contained"
+                                onClick={handleSubmit}
+                                disabled={!isLoggedIn()}
+                                title={!isLoggedIn() ? "Login required" : ""}
+                            >
                                 Create Country
                             </Button>
 
