@@ -118,6 +118,12 @@ npm run dev
 Frontend UI will be start at:
 http://localhost:5173
 
+### Environment Setup (Frontend)
+
+Create a `.env.development` file in the `frontend/` directory and add:
+
+`VITE_API_BASE_URL=https://localhost:7154`
+
 ### 4. Authentication
 Navigate to login via the UI appbar or from:
 http://localhost:5173/login

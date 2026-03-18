@@ -15,6 +15,9 @@ export type Country = {
     notes?: string; //can be null
 };
 
+const API_BASE_URL =
+    import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7154";
+
 // ------------------------------------Getter ----------------------------------
 // GET request for all stored countries from api
 export function getCountries() {
@@ -42,7 +45,7 @@ export async function updateCountry(code: string, payload: UpdateCountryRequest)
     const token = getToken();
 
     // hardcoded to port backend is configured for.
-    const res = await fetch(`https://localhost:7154/api/Countries/${cleaned}`, {
+    const res = await fetch(`${API_BASE_URL}/api/Countries/${cleaned}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json",
@@ -65,7 +68,7 @@ export async function deleteCountry(code: string) {
     const cleaned = code.trim().toUpperCase();
     const token = getToken();
 
-    const res = await fetch(`https://localhost:7154/api/Countries/${cleaned}`, {
+    const res = await fetch(`${API_BASE_URL}/api/Countries/${cleaned}`, {
         method: "DELETE",
         headers: {
             ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -94,7 +97,7 @@ export type CreateCountryRequest = {
 export async function createCountry(payload: CreateCountryRequest) {
     const token = getToken();
 
-    const res = await fetch("https://localhost:7154/api/Countries", {
+    const res = await fetch(`${API_BASE_URL}/api/Countries`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",

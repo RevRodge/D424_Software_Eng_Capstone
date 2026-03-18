@@ -25,8 +25,11 @@ export type ReportResult<T> = {
     rows: T[];
 };
 
+export const API_BASE_URL =
+    import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7154";
+
 async function getReport<T>(path: string): Promise<ReportResult<T>> {
-    const res = await fetch(`https://localhost:7154${path}`);
+    const res = await fetch(`${API_BASE_URL}${path}`);
 
     if (!res.ok) {
         const text = await res.text().catch(() => "");

@@ -7,10 +7,13 @@ export type LoginResponse = {
     token: string;
 };
 
+export const API_BASE_URL =
+    import.meta.env.VITE_API_BASE_URL ?? "https://localhost:7154";
+
 //Sends login request to backend and returns JWT
 export async function login(request: LoginRequest): Promise<LoginResponse> {
 
-    const res = await fetch("https://localhost:7154/api/Auth/login", {
+    const res = await fetch(`${API_BASE_URL}/api/Auth/login`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
