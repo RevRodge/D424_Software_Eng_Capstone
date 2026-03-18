@@ -67,13 +67,13 @@ builder.Services.AddAuthentication(options =>
 
 builder.Services.AddAuthorization();
 
+var app = builder.Build();
 //trying to migrate to render
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.Migrate();
 }
-var app = builder.Build();
 
 app.UseCors("AllowFrontend");
 
