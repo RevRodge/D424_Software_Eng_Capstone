@@ -76,9 +76,10 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+    app.UseHttpsRedirection();
 }
 
-app.UseHttpsRedirection();
+
 //enables authetication and authorization middleware in request pipeline
 app.UseAuthentication();
 app.UseAuthorization();
