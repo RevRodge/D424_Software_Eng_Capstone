@@ -1,12 +1,13 @@
-using Microsoft.EntityFrameworkCore;
+using Capstone.api.Auth;
 using Capstone.api.Data;
-using Capstone.api.Services;
+using Capstone.api.Models;
 using Capstone.api.Reports;
 using Capstone.api.Reports.Models;
+using Capstone.api.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
-using Capstone.api.Auth;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -73,6 +74,19 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.Migrate();
+
+    //adding seed data to db
+    if (!db.Countries.Any())
+    {
+        db.Countries.AddRange(
+            new Country { Code = "US", Name = "United States", Region = "North America", Population = 331000000, Gdp = 23000000000000, ReadinessScore = 85, RiskLevel = "Low", Status = "Active", Notes = "" },
+            new Country { Code = "DE", Name = "Germany", Region = "Europe", Population = 83000000, Gdp = 4200000000000, ReadinessScore = 80, RiskLevel = "Low", Status = "Active", Notes = "" },
+            new Country { Code = "CA", Name = "Canada", Region = "North America", Population = 40000000, Gdp = 2100000000000, ReadinessScore = 70, RiskLevel = "Low", Status = "Shortlisted", Notes = "" },
+            new Country { Code = "JP", Name = "Japan", Region = "Asia", Population = 125000000, Gdp = 5000000000000, ReadinessScore = 78, RiskLevel = "Medium", Status = "Active", Notes = "" }
+        );
+
+        db.SaveChanges();
+    }
 }
 
 app.UseCors("AllowFrontend");
