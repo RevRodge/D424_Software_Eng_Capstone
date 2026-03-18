@@ -3,12 +3,11 @@ FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
 
 # copies csproj and restore
-COPY ./Capstone.Backend/Capstone.api/Capstone.api.csproj ./Capstone.Backend/Capstone.api/
-RUN dotnet restore ./Capstone.Backend/Capstone.api/Capstone.api.csproj
-
+COPY Capstone.api/Capstone.api.csproj Capstone.api/
+RUN dotnet restore Capstone.api/Capstone.api.csproj
 # copy everything else and publish
 COPY . .
-WORKDIR /src/Capstone.Backend/Capstone.api
+WORKDIR /src/Capstone.api
 RUN dotnet publish -c Release -o /app/publish
 
 # ---------- Runtime ----------
