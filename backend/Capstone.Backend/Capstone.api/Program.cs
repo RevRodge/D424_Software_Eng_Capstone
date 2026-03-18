@@ -19,7 +19,7 @@ builder.Services.AddCors(options =>
     {
         policy
             .WithOrigins("http://localhost:5173",
-            "https://student-repos-drog208-d424-software.vercel.app/")
+            "https://student-repos-drog208-d424-software.vercel.app")
             .AllowAnyHeader()
             .AllowAnyMethod();
     });
