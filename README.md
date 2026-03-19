@@ -2,25 +2,23 @@
 
 ## Overview
 
-Project is a full-stack web application designed to support market expansion analysis.  
-It allows users to explore countries, evaluate market readiness, identify high-risk markets, and manage country records through a secured API.
+Project is a full-stack web application for the WGU D424 Software Engineering Capstone  
+It allows users to explore countries, evaluate market readiness, identify high-risk markets, and manage country records through a secured API.   
 
-The application includes:
+---
+Application includes:
 - Interactive world map for country selection
 - Country data lookup and management
 - Report generation for market readiness and high-risk regions
 - JWT-based authentication for protected operations
-- Unit-tested backend business logic
-
-Link to Setup [Getting Started](##getting-started)
-
----
+- Unit-tests backend business logic  
 
 ## Features
 
 ### Interactive Dashboard
 - Clickable world map to select countries
-- Manual country code lookup
+- Manual country code lookup  
+   - Countries currently loaded (about 20) are listed below the map
 - Displays region, population, GDP, and market indicators
 
 ### Country Management
@@ -73,6 +71,32 @@ Link to Setup [Getting Started](##getting-started)
 
 ---
 
+## Running the Application
+
+This project can be used in **two different ways**:
+
+1. **Deployed version**  
+   Recommended for evaluators. No local setup is required.  
+   **[Live Deployed App](##deployed-application)**
+
+2. **Local development version**   
+   Recommended for development, debugging, and testing changes before deployment.  
+   **[Localhost Setup](##getting-started)**
+
+---
+
+## Deployed Application
+
+The application is fully deployed and can be accessed online:
+
+- **Frontend (Vercel):**  
+  https://student-repos-drog208-d424-software.vercel.app
+
+- **Backend API (Render):**  
+  https://d424-drog208.onrender.com
+
+---
+
 ## Getting Started
 
 ### Prerequisites
@@ -85,13 +109,11 @@ Install the following:
 
 ---
 
-## Setup Instructions
+## Setup Instructions for Localhost
 
 ### 1. Start Database
 
 From the project root:
-
-bash
 `docker compose up -d`
 
 Verify container is running
@@ -124,11 +146,18 @@ Create a `.env.development` file in the `frontend/` directory and add:
 
 `VITE_API_BASE_URL=https://localhost:7154`
 
+There's an example env file `.env.example` that can be copied
+
+**Note:** Without that config, the app will default to the deployed version of the frontend uses a Vercel env variable:  
+`VITE_API_BASE_URL=https://d424-drog208.onrender.com`
+
+
 ### 4. Authentication
 Navigate to login via the UI appbar or from:
 http://localhost:5173/login
 
-Use the preconfigured credentials (defined in AuthController):
+Use the preconfigured credentials at Login
+(defined in AuthController):
 ```
 username: admin
 password: password
