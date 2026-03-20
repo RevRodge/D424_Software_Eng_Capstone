@@ -1,6 +1,5 @@
 using Capstone.api.Auth;
 using Capstone.api.Data;
-using Capstone.api.Models;
 using Capstone.api.Reports;
 using Capstone.api.Reports.Models;
 using Capstone.api.Services;
@@ -12,7 +11,7 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-//add CORS for React testing
+//CORS policy allows requests from both the local development frontend and the deployed frontend
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
@@ -25,16 +24,16 @@ builder.Services.AddCors(options =>
     });
 });
 
-// Add services to the container.
+// Add services to the container
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-//DbContext service
+// Configure Entity Framework Core with PostgreSQL
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
-//CRUD service for countries
+
+// Application services
 builder.Services.AddScoped<CountryService>();
 builder.Services.AddScoped<JwtService>();
 
@@ -45,8 +44,6 @@ builder.Services.AddScoped<IReportGenerator<ReportResult<HighRiskMarketsReportRo
 // SECURITY: configures JWT authentication for API operations modifying data
 var jwtKey = builder.Configuration["Jwt:Key"]
     ?? throw new InvalidOperationException("JWT key is not configured.");
-
-//Console.WriteLine($"JWT key loaded: {!string.IsNullOrWhiteSpace(jwtKey)}");
 
 var key = Encoding.UTF8.GetBytes(jwtKey);
 
@@ -71,16 +68,14 @@ builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
+// Validate database connection configuration before startup
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 if (string.IsNullOrWhiteSpace(connectionString))
 {
     throw new InvalidOperationException("DefaultConnection is not configured.");
 }
 
-Console.WriteLine($"ENV: {builder.Environment.EnvironmentName}");
-Console.WriteLine($"ConnStr: {builder.Configuration.GetConnectionString("DefaultConnection")}");
-
-//trying to migrate to render
+// Apply pending migrations on startup so local and deployed environments stay aligned
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -97,8 +92,7 @@ if (app.Environment.IsDevelopment())
     app.UseHttpsRedirection();
 }
 
-
-//enables authetication and authorization middleware in request pipeline
+// Enable authentication and authorization middleware in the request pipeline
 app.UseAuthentication();
 app.UseAuthorization();
 
