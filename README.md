@@ -1,4 +1,19 @@
 # Global Market Expansion Dashboard
+---
+
+## Running the Application
+
+This project can be used in **two different ways**:
+
+1. **Deployed version**  
+   Recommended for evaluators. No local setup is required.  
+   **[Live Deployed App](#deployed-application)**
+
+2. **Local development version**   
+   Recommended for development, debugging, and testing changes before deployment.  
+   **[Localhost Setup](#getting-started)**
+
+---
 
 ## Overview
 
@@ -68,20 +83,6 @@ Application includes:
 ### Testing
 - xUnit
 - EF Core InMemory provider
-
----
-
-## Running the Application
-
-This project can be used in **two different ways**:
-
-1. **Deployed version**  
-   Recommended for evaluators. No local setup is required.  
-   **[Live Deployed App](##deployed-application)**
-
-2. **Local development version**   
-   Recommended for development, debugging, and testing changes before deployment.  
-   **[Localhost Setup](##getting-started)**
 
 ---
 
