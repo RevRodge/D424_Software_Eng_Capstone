@@ -11,7 +11,7 @@ This project can be used in **two different ways**:
 
 2. **Local development version**   
    Recommended for development, debugging, and testing changes before deployment.  
-   **[Localhost Setup](#getting-started)**
+   **[Local Development Setup](#getting-started)**
 
 ---
 

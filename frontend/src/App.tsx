@@ -214,10 +214,19 @@ export default function App() {
                         <Card elevation={2}>
                             <CardContent>
                                 <Box sx={{ mb: 2 }}>
-                                    <h2>Interactive Map</h2>
+                                    <Typography variant="h5" sx={{ mb: 2, fontWeight: 600 }}>
+                                        Interactive Map
+                                    </Typography>
                                     <WorldMap selectedCode={selectedCode} onSelectCode={handleMapSelect} />
 
-                                    <Stack direction="row" spacing={2} sx={{ mt: 1, mb: 2 }}>
+                                    <Stack
+                                        direction="row"
+                                        spacing={2}
+                                        useFlexGap
+                                        flexWrap="wrap"
+                                        alignItems="center"
+                                        sx={{ mt: 2, mb: 2 }}
+                                    >
                                         <Button
                                             variant="outlined"
                                             onClick={() => window.open("/create", "_blank")}
@@ -252,18 +261,30 @@ export default function App() {
                                     </Stack>
 
                                     {selectedCountry && (
-                                        <div style={{ marginTop: 10 }}>
-                                            <strong>{selectedCountry.name}</strong>
-                                            <br />
-                                            Region: {selectedCountry.region}
-                                            <br />
-                                            Population: {selectedCountry.population.toLocaleString()}
-                                            <br />
-                                            GDP: ${selectedCountry.gdp.toLocaleString()}
-                                        </div>
+                                        <Box sx={{ mt: 1.5, mb: 3 }}>
+                                            <Typography variant="h6">{selectedCountry.name}</Typography>
+                                            <Typography variant="body2">
+                                                Region: {selectedCountry.region}
+                                            </Typography>
+                                            <Typography variant="body2">
+                                                Population: {selectedCountry.population.toLocaleString()}
+                                            </Typography>
+                                            <Typography variant="body2">
+                                                GDP: ${selectedCountry.gdp.toLocaleString()}
+                                            </Typography>
+                                        </Box>
                                     )}
 
-                                    <Stack direction="row" spacing={2} sx={{ mb: 2 }}>
+                                    <Stack
+                                        direction="row"
+                                        spacing={2}
+                                        useFlexGap
+                                        flexWrap="wrap"
+                                        sx={{ mt: 1, mb: 2 }}
+                                    >
+                                        <Typography variant="subtitle1" sx={{ mb: 1, fontWeight: 600 }}>
+                                            Browse Countries
+                                        </Typography>
 
                                         <TextField
                                             select
@@ -300,14 +321,16 @@ export default function App() {
                                         </Typography>
                                     )}
 
-                                    <h2>Countries</h2>
-                                    <ul>
+                                    <Typography variant="h5" sx={{ mt: 2, mb: 2, fontWeight: 600 }}>
+                                        Countries
+                                    </Typography>
+                                    <Box component="ul" sx={{ pl: 3, m: 0 }}>
                                         {sortedCountries.map((c) => (
-                                            <li key={c.id}>
+                                            <Box component="li" key={c.id} sx={{ mb: 0.75 }}>
                                                 {c.name} ({c.code}) — {c.region}
-                                            </li>
+                                            </Box>
                                         ))}
-                                    </ul>
+                                    </Box>
                                 </Box>
                             </CardContent>
                         </Card>
@@ -390,24 +413,26 @@ export default function App() {
                                                     fullWidth
                                                 />
 
-                                                <Button
-                                                    variant="contained"
-                                                    onClick={handleSaveCountry}
-                                                    disabled={!isLoggedIn()}
-                                                    title={!isLoggedIn() ? "Login required" : ""}
-                                                >
-                                                    Save Changes
-                                                </Button>
+                                                <Stack spacing={1.5} sx={{ pt: 1 }}>
+                                                    <Button
+                                                        variant="contained"
+                                                        onClick={handleSaveCountry}
+                                                        disabled={!isLoggedIn()}
+                                                        title={!isLoggedIn() ? "Login required" : ""}
+                                                    >
+                                                        Save Changes
+                                                    </Button>
 
-                                                <Button
-                                                    color="error"
-                                                    variant="outlined"
-                                                    onClick={handleDeleteCountry}
-                                                    disabled={!isLoggedIn()}
-                                                    title={!isLoggedIn() ? "Login required" : ""}
-                                                >
-                                                    Delete Country
-                                                </Button>
+                                                    <Button
+                                                        color="error"
+                                                        variant="outlined"
+                                                        onClick={handleDeleteCountry}
+                                                        disabled={!isLoggedIn()}
+                                                        title={!isLoggedIn() ? "Login required" : ""}
+                                                    >
+                                                        Delete Country
+                                                    </Button>
+                                                </Stack>
 
                                                 {saveMessage && (
                                                     <Typography variant="body2" color="success.main">
@@ -437,10 +462,12 @@ export default function App() {
                                                 }}
                                                 sx={{ justifyContent: "space-between" }}
                                             >
-                                                <span>
+                                                <Typography variant="body2">
                                                     {c.name} ({c.code})
-                                                </span>
-                                                <span>{c.readinessScore}</span>
+                                                </Typography>
+                                                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                                                    {c.readinessScore}
+                                                </Typography>
                                             </Button>
                                         ))}
                                     </Stack>

@@ -16,7 +16,7 @@ export default function WorldMap({ selectedCode, onSelectCode }: Props) {
         const target = e.target as Element | null;
         if (!target) return;
 
-        // handles <g> wrappers and finds element with an id
+        // handles wrappers and finds element with an id
         const withId = target.closest("[id]");
         if (!withId) return;
 
