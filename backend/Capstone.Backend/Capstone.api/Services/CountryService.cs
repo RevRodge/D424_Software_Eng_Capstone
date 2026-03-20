@@ -2,7 +2,6 @@
 using Capstone.api.Dtos;
 using Capstone.api.Models;
 using Microsoft.EntityFrameworkCore;
-using System.Diagnostics.Metrics;
 
 namespace Capstone.api.Services
 {
@@ -40,7 +39,7 @@ namespace Capstone.api.Services
 
             var country = await _db.Countries
                 .FirstOrDefaultAsync(c => c.Code == cleaned);
-            
+
             if (country == null)
                 return (false, "Country not found.", null);
 

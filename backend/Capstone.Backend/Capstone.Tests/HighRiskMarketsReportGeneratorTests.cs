@@ -1,6 +1,5 @@
 using Capstone.api.Models;
 using Capstone.api.Reports;
-using Xunit;
 
 namespace Capstone.Tests;
 

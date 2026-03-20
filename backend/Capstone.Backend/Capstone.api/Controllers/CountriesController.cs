@@ -1,10 +1,8 @@
-﻿using Capstone.api.Data;
-using Capstone.api.Dtos;
+﻿using Capstone.api.Dtos;
 using Capstone.api.Models;
 using Capstone.api.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace Capstone.api.Controllers
 {

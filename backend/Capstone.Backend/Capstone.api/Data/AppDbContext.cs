@@ -1,5 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Capstone.api.Models;
+﻿using Capstone.api.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace Capstone.api.Data
 {
@@ -9,16 +9,18 @@ namespace Capstone.api.Data
             : base(options)
         {
         }
-        // creates countries in db
+        // Stores country records in the database
         public DbSet<Country> Countries { get; set; }
 
-        //enforces only one entry per country code
+        // Configures model constraints and migration-based seed data.
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+
             modelBuilder.Entity<Country>()
                 .HasIndex(c => c.Code)
                 .IsUnique();
-            // seed data for db
+
             modelBuilder.Entity<Country>().HasData(
                 new Country { Id = 1, Code = "US", Name = "United States", Region = "North America", Population = 331000000, Gdp = 27000000000000m, ReadinessScore = 85, RiskLevel = "Low", Status = "Shortlisted", Notes = "Large established market with strong purchasing power.", LastReviewedUtc = new DateTime(2026, 3, 1, 0, 0, 0, DateTimeKind.Utc) },
                 new Country { Id = 2, Code = "CA", Name = "Canada", Region = "North America", Population = 40000000, Gdp = 2100000000000m, ReadinessScore = 82, RiskLevel = "Low", Status = "Shortlisted", Notes = "Stable regulatory environment and strong trade ties.", LastReviewedUtc = new DateTime(2026, 3, 1, 0, 0, 0, DateTimeKind.Utc) },
@@ -43,5 +45,5 @@ namespace Capstone.api.Data
             );
         }
     }
-    
+
 }
