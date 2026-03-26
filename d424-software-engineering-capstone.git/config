@@ -1,0 +1,10 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = true
+	symlinks = false
+	ignorecase = true
+[remote "origin"]
+	url = https://gitlab.com/wgu-gitlab-environment/student-repos/drog208/d424-software-engineering-capstone.git
+	fetch = +refs/*:refs/*
+	mirror = true
