@@ -6,7 +6,8 @@
 This project can be used in **two different ways**:
 
 1. **Deployed version**  
-   Recommended for evaluators. No local setup is required.  
+   Recommended for evaluators. No local setup is required.
+**Deprecated (No Longer Hosting)**
    **[Live Deployed App](#deployed-application)**
 
 2. **Local development version**   
@@ -87,6 +88,7 @@ Application includes:
 ---
 
 ## Deployed Application
+**Deprecated**
 
 The application is fully deployed and can be accessed online:
 
